@@ -1,4 +1,4 @@
-package com.anonymous.runningterritory;
+package com.anonymous.skeletonapp;
 
 import android.os.Build;
 import android.os.Bundle;
