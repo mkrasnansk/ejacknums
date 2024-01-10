@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "ejacksnums",
-    "slug": "ejacksnums",
+    "slug": "skeleton-app",
     "scheme": "ejacksnums",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,17 +16,21 @@
       "**/*"
     ],
     "ios": {
-      "buildNumber":"1.0.0",
+      "buildNumber": "1.0.0",
       "supportsTablet": true,
-      "bundleIdentifier": "com.mkrasnansk.ejacksnums"
+      "bundleIdentifier": "com.mkrasnansk.ejacksnums",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "android": {
-      "versionCode":1,
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#8c3131"
       },
-      "package": "com.mkrasnansk.ejacksnums"
+      "package": "com.mkrasnansk.ejacksnums",
+      "runtimeVersion": "1.0.0"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -42,6 +46,10 @@
       "eas": {
         "projectId": "959ca4cb-44f5-4c0c-ac05-1aefd7ff651e"
       }
+    },
+    "owner": "mkrasnansk",
+    "updates": {
+      "url": "https://u.expo.dev/959ca4cb-44f5-4c0c-ac05-1aefd7ff651e"
     }
   }
 }
