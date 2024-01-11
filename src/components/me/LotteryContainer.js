@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import { setSaveMemoriNumbers } from "../../store/features/numbers/saveNumbersSlice";
 
 const InputStyled = ({ val }) => {
 	return (
@@ -17,13 +19,18 @@ export const LotteryContainer = () => {
 	const [num5, setNum5] = useState();
 	const [num21, setNum21] = useState();
 	const [num22, setNum22] = useState();
+	
+	const dispatch = useDispatch();
+	const memoriNumbers = useSelector((state) => state.saveNumbers.numbers);
 
-	const [saveNumbers, setSaveNumbers] = useState([]);
+	console.log(memoriNumbers)
+	const [saveNumbers, setSaveNumbers] = useState(memoriNumbers);
 
 	const ulozCisla = () => {
 		let mainNums = [num1, num2, num3, num4, num5].sort((a, b) => a - b);
 		let secondNums = [num21, num22].sort((a, b) => a - b);
 		setSaveNumbers([...mainNums, ...secondNums]);
+		dispatch(setSaveMemoriNumbers([...mainNums, ...secondNums]))
 	};
 
 	const dajCisla = () => {
