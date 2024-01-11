@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 
-const PowerLayout = () => {
+const NumsLayout = () => {
 	return <Stack />;
 };
-export default PowerLayout;
+export default NumsLayout;

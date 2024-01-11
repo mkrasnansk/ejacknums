@@ -4,12 +4,12 @@ import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from "rea
 const InputStyled = ({ val }) => {
 	return (
 		<View className="p-4 px-5 rounded-lg  border-solid border-2 border-primary flex items-center justify-center">
-			<Text className='text-background' >{val}</Text>
+			<Text className="text-background">{val}</Text>
 		</View>
 	);
 };
 
-export const LoteryContainer = () => {
+export const LotteryContainer = () => {
 	const [num1, setNum1] = useState();
 	const [num2, setNum2] = useState();
 	const [num3, setNum3] = useState();
@@ -17,6 +17,14 @@ export const LoteryContainer = () => {
 	const [num5, setNum5] = useState();
 	const [num21, setNum21] = useState();
 	const [num22, setNum22] = useState();
+
+	const [saveNumbers, setSaveNumbers] = useState([]);
+
+	const ulozCisla = () => {
+		let mainNums = [num1, num2, num3, num4, num5].sort((a, b) => a - b);
+		let secondNums = [num21, num22].sort((a, b) => a - b);
+		setSaveNumbers([...mainNums, ...secondNums]);
+	};
 
 	const dajCisla = () => {
 		let pole1 = [];
@@ -77,37 +85,50 @@ export const LoteryContainer = () => {
 
 	return (
 		<View className="flex-1 justify-center items-center space-y-5">
+			<View className="flex flex-col space-y-3 mb-4 ">
+				{saveNumbers.length && <Text className="text-primary text-center">SAVE NUMBERS</Text>}
+				<View className="flex flex-row space-x-1 ">
+					{saveNumbers.length &&
+						saveNumbers.map((num, idx) => {
+							return (
+								<View key={idx} className={idx === 5 || idx === 6 ? "border-solid border-2  p-3 px-4 rounded-lg" : "border-solid border-2 border-primary p-3 px-4 rounded-lg"}>
+									{idx === 5 || idx === 6 ? <Text className=" font-semibold text-lg">{num}</Text> : <Text className="text-primary font-semibold text-lg">{num}</Text>}
+								</View>
+							);
+						})}
+				</View>
+			</View>
 			<View className="flex flex-row space-x-1 ">
-				<Text className="text-background">EURO JACKPOT</Text>
+				<Text className="text-primary">EURO JACKPOT</Text>
 			</View>
 			<View className="flex flex-row space-x-2 ">
-				<View>
-					<InputStyled val={num1} />
-				</View>
-				<View>
-					<InputStyled val={num2} />
-				</View>
-				<View>
-					<InputStyled val={num3} />
-				</View>
-				<View>
-					<InputStyled val={num4} />
-				</View>
-				<View>
-					<InputStyled val={num5} />
-				</View>
+				{[num1, num2, num3, num4, num5]
+					.sort((a, b) => a - b)
+					.map((e, idx) => {
+						return (
+							<View key={idx}>
+								<InputStyled val={e} />
+							</View>
+						);
+					})}
 			</View>
 			<View className="flex flex-row space-x-1">
-				<View>
-					<InputStyled val={num21} />
-				</View>
-				<View>
-					<InputStyled val={num22} />
-				</View>
+				{[num21, num22]
+					.sort((a, b) => a - b)
+					.map((e, idx) => {
+						return (
+							<View key={idx}>
+								<InputStyled val={e} />
+							</View>
+						);
+					})}
 			</View>
-			<View className="flex flex-row space-x-1 ">
+			<View className="flex flex-col space-y-1 ">
 				<TouchableOpacity className="p-4 bg-primary  rounded" onPress={dajCisla}>
-					<Text className="text-light">Navrh Cisel</Text>
+					<Text className="text-active">{"Navrh Cisel".toLocaleUpperCase()}</Text>
+				</TouchableOpacity>
+				<TouchableOpacity className="p-4 bg-primary  rounded" onPress={ulozCisla}>
+					<Text className="text-active">{"Ulozit Cisla".toLocaleUpperCase()}</Text>
 				</TouchableOpacity>
 			</View>
 		</View>

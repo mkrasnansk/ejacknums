@@ -19,12 +19,12 @@ const TabsLayout = () => {
         <ImageBackground style={styles.image} source={image} resizeMode="cover">
           <Tabs
             screenOptions={{
-              tabBarActiveTintColor: "#17f1ac",
-              tabBarInactiveTintColor: "#b1f5df",
+              tabBarActiveTintColor: "#8cd0f7",
+              tabBarInactiveTintColor: "#3aa2df",
               headerShown: false,
               tabBarStyle: {
                 height: 75,
-                backgroundColor: "#178a65",
+                backgroundColor: "#265b97",
               },
               tabBarLabelStyle: {
                 fontSize: 15,
@@ -34,31 +34,20 @@ const TabsLayout = () => {
             }}
           >
             <Tabs.Screen
-              name="power"
+              name="nums"
               options={{
-                animation: "flip",
-                tabBarLabel: "Power",
-                title: "power",
-                tabBarIcon: (color) => (
-                  <IconComponent name="faStar" size={24} color={color.color} />
-                ),
-              }}
-            />
-            <Tabs.Screen
-              name="me"
-              options={{
-                tabBarLabel: "Me",
-                title: "me",
+                tabBarLabel: "EuroJackpot",
+                title: "EuroJackpot",
                 tabBarIcon: (color) => (
                   <IconComponent name="faHeart" size={24} color={color.color} />
                 ),
               }}
             />
             <Tabs.Screen
-              name="activities"
+              name="dev"
               options={{
-                tabBarLabel: "Activities",
-                title: "activities",
+                tabBarLabel: "Dev",
+                title: "Develop by",
                 tabBarIcon: (color) => (
                   <IconComponent
                     name="faRectangleList"
@@ -69,7 +58,7 @@ const TabsLayout = () => {
               }}
             />
           </Tabs>
-          <StatusBar backgroundColor="#178a65" />
+          <StatusBar backgroundColor="#265b97" />
         </ImageBackground>
       </View>
     </SafeAreaProvider>

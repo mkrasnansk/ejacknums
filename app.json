@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "ejacksnums",
-    "slug": "skeleton-app",
-    "scheme": "ejacksnums",
+    "name": "ejacknums",
+    "slug": "ejacknums",
+    "scheme": "ejacknums",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,27 +10,20 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#8c3131"
+      "backgroundColor": "#265b97"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
-      "buildNumber": "1.0.0",
-      "supportsTablet": true,
-      "bundleIdentifier": "com.mkrasnansk.ejacksnums",
-      "runtimeVersion": {
-        "policy": "appVersion"
-      }
+      "supportsTablet": true
     },
     "android": {
-      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#8c3131"
+        "backgroundColor": "#265b97"
       },
-      "package": "com.mkrasnansk.ejacksnums",
-      "runtimeVersion": "1.0.0"
+      "package": "com.mkrasnansk.ejacknums"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -38,18 +31,6 @@
     },
     "plugins": [
       "expo-router"
-    ],
-    "extra": {
-      "router": {
-        "origin": false
-      },
-      "eas": {
-        "projectId": "959ca4cb-44f5-4c0c-ac05-1aefd7ff651e"
-      }
-    },
-    "owner": "mkrasnansk",
-    "updates": {
-      "url": "https://u.expo.dev/959ca4cb-44f5-4c0c-ac05-1aefd7ff651e"
-    }
+    ]
   }
 }

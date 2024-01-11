@@ -3,14 +3,15 @@
 module.exports = {
 	content: ["./app/*.{js,jsx,ts,tsx}", "./app/**/*.{js,jsx,ts,tsx}", "./src/components/**/*.{js,jsx,ts,tsx}"],
 	theme: {
+		extend: {},
 		colors: {
-			primary: "#3b3f66",
-			secondary: "#bab4a6",
-			light: "#fdfaf1",
-			contrast: "#eed053",
-			active: "#17f1ac",
-			inactive: "#b1f5df",
-			background: "#178a65",
+			primary: "#265b97",
+			secondary: "#8cd0f7",
+			light: "#efefef",
+			contrast: "#fffdfd",
+			active: "#8cd0f7",
+			inactive: "#3aa2df",
+			background: "#265b97",
 		},
 	},
 	plugins: [],
