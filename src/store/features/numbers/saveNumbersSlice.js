@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
 	numbers: [],
+	date: null,
 };
 
 export const saveNumbersSlice = createSlice({
@@ -10,9 +11,13 @@ export const saveNumbersSlice = createSlice({
 	reducers: {
 		setSaveMemoriNumbers: (state, action) => {
 			state.numbers = action.payload;
+			state.date = new Date().toLocaleString("sk-SK", {
+				hour12: false,
+			});
 		},
 		removeMemoriNumbers: (state) => {
 			state.numbers = [];
+			state.date = null;
 		},
 	},
 });

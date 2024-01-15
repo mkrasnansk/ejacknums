@@ -19,18 +19,18 @@ export const LotteryContainer = () => {
 	const [num5, setNum5] = useState();
 	const [num21, setNum21] = useState();
 	const [num22, setNum22] = useState();
-	
-	const dispatch = useDispatch();
-	const memoriNumbers = useSelector((state) => state.saveNumbers.numbers);
 
-	console.log(memoriNumbers)
-	const [saveNumbers, setSaveNumbers] = useState(memoriNumbers);
+	const dispatch = useDispatch();
+	const memoriNumbers = useSelector((state) => state.saveNumbers);
+
+	console.log(memoriNumbers);
+	const [saveNumbers, setSaveNumbers] = useState(memoriNumbers.numbers);
 
 	const ulozCisla = () => {
 		let mainNums = [num1, num2, num3, num4, num5].sort((a, b) => a - b);
 		let secondNums = [num21, num22].sort((a, b) => a - b);
 		setSaveNumbers([...mainNums, ...secondNums]);
-		dispatch(setSaveMemoriNumbers([...mainNums, ...secondNums]))
+		dispatch(setSaveMemoriNumbers([...mainNums, ...secondNums]));
 	};
 
 	const dajCisla = () => {
@@ -93,12 +93,15 @@ export const LotteryContainer = () => {
 	return (
 		<View className="flex-1 justify-center items-center space-y-5">
 			<View className="flex flex-col space-y-3 mb-4 ">
-				{saveNumbers.length && <Text className="text-primary text-center">SAVE NUMBERS</Text>}
+				<View>
+					{saveNumbers.length && <Text className="text-primary text-center">SAVE NUMBERS</Text>}
+					{memoriNumbers.date && <Text className="text-primary text-center">{memoriNumbers.date}</Text>}
+				</View>
 				<View className="flex flex-row space-x-1 ">
 					{saveNumbers.length &&
 						saveNumbers.map((num, idx) => {
 							return (
-								<View key={idx} className={idx === 5 || idx === 6 ? "border-solid border-2  p-3 px-4 rounded-lg" : "border-solid border-2 border-primary p-3 px-4 rounded-lg"}>
+								<View key={idx} className={idx === 5 || idx === 6 ? "border-solid border-2  p-2 px-3 rounded-lg" : "border-solid border-2 border-primary p-2 px-3 rounded-lg"}>
 									{idx === 5 || idx === 6 ? <Text className=" font-semibold text-lg">{num}</Text> : <Text className="text-primary font-semibold text-lg">{num}</Text>}
 								</View>
 							);

@@ -28,7 +28,7 @@ const TabsLayout = () => {
 									tabBarInactiveTintColor: "#3aa2df",
 									headerShown: false,
 									tabBarStyle: {
-										height: 75,
+										height: 50,
 										backgroundColor: "#265b97",
 									},
 									tabBarLabelStyle: {
@@ -43,7 +43,7 @@ const TabsLayout = () => {
 									options={{
 										tabBarLabel: "EuroJackpot",
 										title: "EuroJackpot",
-										tabBarIcon: (color) => <IconComponent name="faHeart" size={24} color={color.color} />,
+										tabBarIcon: (color) => <IconComponent name="faHeart" size={18} color={color.color} cls={"p-4 bg-primary rounded-full"} />,
 									}}
 								/>
 								<Tabs.Screen
@@ -51,7 +51,7 @@ const TabsLayout = () => {
 									options={{
 										tabBarLabel: "Dev",
 										title: "Develop by",
-										tabBarIcon: (color) => <IconComponent name="faRectangleList" size={24} color={color.color} />,
+										tabBarIcon: (color) => <IconComponent name="faRectangleList" size={18} color={color.color} cls={"p-4 bg-primary rounded-full"} />,
 									}}
 								/>
 							</Tabs>
@@ -73,13 +73,5 @@ const styles = StyleSheet.create({
 		flex: 1,
 		justifyContent: "center",
 		zIndex: 3000,
-	},
-	text: {
-		color: "white",
-		fontSize: 42,
-		lineHeight: 84,
-		fontWeight: "bold",
-		textAlign: "center",
-		backgroundColor: "#000000c0",
 	},
 });
