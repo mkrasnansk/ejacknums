@@ -10,10 +10,22 @@ export const saveNumbersSlice = createSlice({
 	initialState,
 	reducers: {
 		setSaveMemoriNumbers: (state, action) => {
-			state.numbers = action.payload;
-			state.date = new Date().toLocaleString("sk-SK", {
+			const options = {
+				year: "numeric",
+				month: "numeric",
+				day: "numeric",
+				hour: "numeric",
+				minute: "numeric",
+				second: "numeric",
 				hour12: false,
-			});
+				weekday: "long", // zobrazí deň v týždni (napr. "pondelok")
+			};
+
+			const formattedDate = new Date().toLocaleString("sk-SK", options);
+		//	console.log(formattedDate);
+
+			state.numbers = action.payload;
+			state.date = formattedDate;
 		},
 		removeMemoriNumbers: (state) => {
 			state.numbers = [];

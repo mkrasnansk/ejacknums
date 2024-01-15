@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
-import { setSaveMemoriNumbers } from "../../store/features/numbers/saveNumbersSlice";
+import { removeMemoriNumbers, setSaveMemoriNumbers } from "../../store/features/numbers/saveNumbersSlice";
+import IconComponent from "../IconComponent";
 
 const InputStyled = ({ val }) => {
 	return (
@@ -23,14 +24,25 @@ export const LotteryContainer = () => {
 	const dispatch = useDispatch();
 	const memoriNumbers = useSelector((state) => state.saveNumbers);
 
-	console.log(memoriNumbers);
 	const [saveNumbers, setSaveNumbers] = useState(memoriNumbers.numbers);
 
 	const ulozCisla = () => {
+		if (!num1) return;
 		let mainNums = [num1, num2, num3, num4, num5].sort((a, b) => a - b);
 		let secondNums = [num21, num22].sort((a, b) => a - b);
 		setSaveNumbers([...mainNums, ...secondNums]);
 		dispatch(setSaveMemoriNumbers([...mainNums, ...secondNums]));
+	};
+	const zmazatCisla = () => {
+		setNum1(null);
+		setNum2(null);
+		setNum3(null);
+		setNum4(null);
+		setNum5(null);
+		setNum21(null);
+		setNum22(null);
+		setSaveNumbers([]);
+		dispatch(removeMemoriNumbers());
 	};
 
 	const dajCisla = () => {
@@ -59,7 +71,7 @@ export const LotteryContainer = () => {
 				arr2.push(t);
 			}
 			if (selectedArr2.includes(arr2[toto])) {
-				console.log("bolo to to iste cislo");
+				//console.log("bolo to to iste cislo");
 				ratajCisloPole2(num);
 			} else {
 				selectedArr2.push(arr2[toto]);
@@ -74,7 +86,7 @@ export const LotteryContainer = () => {
 				arr.push(t);
 			}
 			if (selectedArr.includes(arr[toto])) {
-				console.log("bolo to to iste cislo");
+				//console.log("bolo to to iste cislo");
 				ratajCislo(num);
 			} else {
 				selectedArr.push(arr[toto]);
@@ -94,8 +106,8 @@ export const LotteryContainer = () => {
 		<View className="flex-1 justify-center items-center space-y-5">
 			<View className="flex flex-col space-y-3 mb-4 ">
 				<View>
-					{saveNumbers.length && <Text className="text-primary text-center">SAVE NUMBERS</Text>}
-					{memoriNumbers.date && <Text className="text-primary text-center">{memoriNumbers.date}</Text>}
+					{!!saveNumbers.length && <Text className="text-primary text-center">Uložené čísla</Text>}
+					{!!memoriNumbers.date && <Text className="text-primary text-center">{memoriNumbers.date}</Text>}
 				</View>
 				<View className="flex flex-row space-x-1 ">
 					{saveNumbers.length &&
@@ -108,37 +120,43 @@ export const LotteryContainer = () => {
 						})}
 				</View>
 			</View>
-			<View className="flex flex-row space-x-1 ">
-				<Text className="text-primary">EURO JACKPOT</Text>
+			<View className="flex flex-col space-y-3 mb-4 items-center ">
+				<View>
+					<Text className="text-primary  text-center">EURO JACKPOT</Text>
+					<Text className="text-primary  text-center">Náhodné výherné čísla</Text>
+				</View>
+				<View className="flex flex-row space-x-2 ">
+					{[num1, num2, num3, num4, num5]
+						.sort((a, b) => a - b)
+						.map((e, idx) => {
+							return (
+								<View key={idx}>
+									<InputStyled val={e} />
+								</View>
+							);
+						})}
+				</View>
+				<View className="flex flex-row space-x-1">
+					{[num21, num22]
+						.sort((a, b) => a - b)
+						.map((e, idx) => {
+							return (
+								<View key={idx}>
+									<InputStyled val={e} />
+								</View>
+							);
+						})}
+				</View>
 			</View>
-			<View className="flex flex-row space-x-2 ">
-				{[num1, num2, num3, num4, num5]
-					.sort((a, b) => a - b)
-					.map((e, idx) => {
-						return (
-							<View key={idx}>
-								<InputStyled val={e} />
-							</View>
-						);
-					})}
-			</View>
-			<View className="flex flex-row space-x-1">
-				{[num21, num22]
-					.sort((a, b) => a - b)
-					.map((e, idx) => {
-						return (
-							<View key={idx}>
-								<InputStyled val={e} />
-							</View>
-						);
-					})}
-			</View>
-			<View className="flex flex-col space-y-1 ">
+			<View className="flex flex-row  items-center space-x-1 ">
 				<TouchableOpacity className="p-4 bg-primary  rounded" onPress={dajCisla}>
-					<Text className="text-active">{"Navrh Cisel".toLocaleUpperCase()}</Text>
+					<Text className="text-active">{"Návrh čisel".toLocaleUpperCase()}</Text>
 				</TouchableOpacity>
 				<TouchableOpacity className="p-4 bg-primary  rounded" onPress={ulozCisla}>
-					<Text className="text-active">{"Ulozit Cisla".toLocaleUpperCase()}</Text>
+					<Text className="text-active">{"Uložiť čísla".toLocaleUpperCase()}</Text>
+				</TouchableOpacity>
+				<TouchableOpacity className="p-4 bg-red  rounded" onPress={zmazatCisla}>
+					<IconComponent name="faTrashCan" size={20} />
 				</TouchableOpacity>
 			</View>
 		</View>
