@@ -28,13 +28,14 @@ const TabsLayout = () => {
 									tabBarInactiveTintColor: "#3aa2df",
 									headerShown: false,
 									tabBarStyle: {
-										height: 50,
+										height: 60,
 										backgroundColor: "#265b97",
 									},
 									tabBarLabelStyle: {
-										fontSize: 15,
+										fontSize: 13,
 										fontWeight: "bold",
 										marginBottom: 10,
+										lineHeight:25
 									},
 								}}
 							>
@@ -43,7 +44,7 @@ const TabsLayout = () => {
 									options={{
 										tabBarLabel: "EuroJackpot",
 										title: "EuroJackpot",
-										tabBarIcon: (color) => <IconComponent name="faHeart" size={18} color={color.color} cls={"p-4 bg-primary rounded-full"} />,
+										tabBarIcon: (color) => <IconComponent name="faChessKnight" size={22} color={color.color} cls={"p-3 bg-primary rounded-full"} />,
 									}}
 								/>
 								<Tabs.Screen
@@ -51,7 +52,7 @@ const TabsLayout = () => {
 									options={{
 										tabBarLabel: "Historia",
 										title: "Historia",
-										tabBarIcon: (color) => <IconComponent name="faHeart" size={18} color={color.color} cls={"p-4 bg-primary rounded-full"} />,
+										tabBarIcon: (color) => <IconComponent name="faChartBar" size={22} color={color.color} cls={"p-3 bg-primary rounded-full"} />,
 									}}
 								/>
 								<Tabs.Screen
@@ -59,7 +60,7 @@ const TabsLayout = () => {
 									options={{
 										tabBarLabel: "Dev",
 										title: "Develop by",
-										tabBarIcon: (color) => <IconComponent name="faRectangleList" size={18} color={color.color} cls={"p-4 bg-primary rounded-full"} />,
+										tabBarIcon: (color) => <IconComponent name="faLightbulb" size={22} color={color.color} cls={"p-3 bg-primary rounded-full"} />,
 									}}
 								/>
 							</Tabs>
