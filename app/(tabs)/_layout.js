@@ -47,6 +47,14 @@ const TabsLayout = () => {
 									}}
 								/>
 								<Tabs.Screen
+									name="historia"
+									options={{
+										tabBarLabel: "Historia",
+										title: "Historia",
+										tabBarIcon: (color) => <IconComponent name="faHeart" size={18} color={color.color} cls={"p-4 bg-primary rounded-full"} />,
+									}}
+								/>
+								<Tabs.Screen
 									name="dev"
 									options={{
 										tabBarLabel: "Dev",
