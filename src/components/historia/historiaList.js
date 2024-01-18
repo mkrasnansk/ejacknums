@@ -1,45 +1,28 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import IconComponent from "../IconComponent";
 import { customFormatDate } from "../../helpers/customFormatDate";
 import { InputStyled } from "../InputStyled";
-import { useSelector } from "react-redux";
-
-const listDummy = [
-	{ like: false, id: 131, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 141, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: true, id: 121, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: true, id: 132, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 142, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 122, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: true, id: 1321, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 1421, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 1221, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 13212, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 14212, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 12212, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 132121, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: true, id: 142121, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 122121, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 124212, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 123212, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 1342121, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 1425121, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-	{ like: false, id: 1221621, nums: [1, 2, 3, 4, 5, 6, 7], date: customFormatDate() },
-];
+import { useDispatch, useSelector } from "react-redux";
+import { removeHistoryNumberById, updateHistoryNumberById } from "../../store/features/numbers/historyNumbersSlice";
 
 export const HistoriaList = () => {
 	const colors = useSelector((state) => state.themeColors);
+	const listStored = useSelector((state) => state.historyNumbers);
+	const dispatch = useDispatch();
+	const [list, setList] = useState(listStored);
 
-	const [list, setList] = useState(listDummy);
+	useEffect(() => {
+		setList(listStored);
+	}, [listStored]);
 
 	const zmazatCislo = (id) => {
-		console.log(id);
+        dispatch(removeHistoryNumberById(id))
 	};
 	const likeCislo = (id) => {
-		setList((list) => list.map((e) => (e.id === id ? { ...e, like: !e.like } : e)));
+		list.map((e) => e.id === id && dispatch(updateHistoryNumberById({ ...e, like: !e.like })));
 	};
-    const checkCislo = (id) => {
+	const checkCislo = (id) => {
 		console.log(id);
 	};
 	return (
@@ -49,8 +32,8 @@ export const HistoriaList = () => {
 					<ScrollView className="my-4 divide-y">
 						{list.map((item, idx) => {
 							return (
-								<View key={item.id} className="flex flex-row justify-between items-end mx-1  border-primary p-2 rounded mb-1">
-									<View className="flex flex-row p-3">
+								<View key={item.id} className="flex flex-row justify-between items-end mx-1  border-primary p-1 rounded mb-1">
+									<View className="flex flex-row p-2">
 										<TouchableOpacity className="mr-3" onPress={() => likeCislo(item.id)}>
 											<IconComponent name="faGem" color={item.like ? colors.active : "#ccc"} size={20} />
 										</TouchableOpacity>
@@ -70,7 +53,7 @@ export const HistoriaList = () => {
 											})}
 										</View>
 									</View>
-									<TouchableOpacity className=" p-3" onPress={() => zmazatCislo(item.id)}>
+									<TouchableOpacity className=" p-2" onPress={() => zmazatCislo(item.id)}>
 										<IconComponent name="faTrashCan" size={20} color={colors.danger} />
 									</TouchableOpacity>
 								</View>

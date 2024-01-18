@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { removeMemoriNumbers, setSaveMemoriNumbers } from "../../store/features/numbers/saveNumbersSlice";
 import IconComponent from "../IconComponent";
 import { InputStyled } from "../InputStyled";
+import { saveHistoryNumber } from "../../store/features/numbers/historyNumbersSlice";
 
 export const LotteryContainer = () => {
 	const [num1, setNum1] = useState();
@@ -25,6 +26,7 @@ export const LotteryContainer = () => {
 		let secondNums = [num21, num22].sort((a, b) => a - b);
 		setSaveNumbers([...mainNums, ...secondNums]);
 		dispatch(setSaveMemoriNumbers([...mainNums, ...secondNums]));
+		dispatch(saveHistoryNumber({ nums: [...mainNums, ...secondNums] }));
 	};
 	const zmazatCisla = () => {
 		setNum1(null);
