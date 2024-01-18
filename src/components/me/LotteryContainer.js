@@ -3,14 +3,8 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { removeMemoriNumbers, setSaveMemoriNumbers } from "../../store/features/numbers/saveNumbersSlice";
 import IconComponent from "../IconComponent";
-
-const InputStyled = ({ val }) => {
-	return (
-		<View className="p-4 px-5 rounded-lg  border-solid border-2 border-primary flex items-center justify-center">
-			<Text className="text-background">{val}</Text>
-		</View>
-	);
-};
+import { InputStyled } from "../InputStyled";
+import { saveHistoryNumber } from "../../store/features/numbers/historyNumbersSlice";
 
 export const LotteryContainer = () => {
 	const [num1, setNum1] = useState();
@@ -32,6 +26,7 @@ export const LotteryContainer = () => {
 		let secondNums = [num21, num22].sort((a, b) => a - b);
 		setSaveNumbers([...mainNums, ...secondNums]);
 		dispatch(setSaveMemoriNumbers([...mainNums, ...secondNums]));
+		dispatch(saveHistoryNumber({ nums: [...mainNums, ...secondNums] }));
 	};
 	const zmazatCisla = () => {
 		setNum1(null);
@@ -131,7 +126,7 @@ export const LotteryContainer = () => {
 						.map((e, idx) => {
 							return (
 								<View key={idx}>
-									<InputStyled val={e} />
+									<InputStyled val={e} size={2} />
 								</View>
 							);
 						})}
@@ -142,7 +137,7 @@ export const LotteryContainer = () => {
 						.map((e, idx) => {
 							return (
 								<View key={idx}>
-									<InputStyled val={e} />
+									<InputStyled val={e} size={2} />
 								</View>
 							);
 						})}
