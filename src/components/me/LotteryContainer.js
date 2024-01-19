@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
+import { saveHistoryNumber } from "../../store/features/numbers/historyNumbersSlice";
 import { removeMemoriNumbers, setSaveMemoriNumbers } from "../../store/features/numbers/saveNumbersSlice";
 import IconComponent from "../IconComponent";
 import { InputStyled } from "../InputStyled";
-import { saveHistoryNumber } from "../../store/features/numbers/historyNumbersSlice";
 
 export const LotteryContainer = () => {
 	const [num1, setNum1] = useState();
@@ -99,9 +99,10 @@ export const LotteryContainer = () => {
 
 	return (
 		<View className="flex-1 justify-center items-center space-y-5">
+			
 			<View className="flex flex-col space-y-3 mb-4 ">
 				<View>
-					{!!saveNumbers.length && <Text className="text-primary text-center">Uložené čísla</Text>}
+					{!!saveNumbers.length && <Text className="text-primary text-lg text-center">Uložené čísla</Text>}
 					{!!memoriNumbers.date && <Text className="text-primary text-center">{memoriNumbers.date}</Text>}
 				</View>
 				<View className="flex flex-row space-x-1 ">
@@ -115,10 +116,12 @@ export const LotteryContainer = () => {
 						})}
 				</View>
 			</View>
+
+
 			<View className="flex flex-col space-y-3 mb-4 items-center ">
 				<View>
-					<Text className="text-primary  text-center">EURO JACKPOT</Text>
-					<Text className="text-primary  text-center">Náhodné výherné čísla</Text>
+					<Text className="text-primary text-lg text-center">EURO JACKPOT</Text>
+					<Text className="text-primary  text-center">Výherné čísla</Text>
 				</View>
 				<View className="flex flex-row space-x-2 ">
 					{[num1, num2, num3, num4, num5]
@@ -145,7 +148,7 @@ export const LotteryContainer = () => {
 			</View>
 			<View className="flex flex-row  items-center space-x-1 ">
 				<TouchableOpacity className="p-4 bg-primary  rounded" onPress={dajCisla}>
-					<Text className="text-active">{"Návrh čisel".toLocaleUpperCase()}</Text>
+					<Text className="text-active">{"Turbo algoritmus".toLocaleUpperCase()}</Text>
 				</TouchableOpacity>
 				<TouchableOpacity className="p-4 bg-primary  rounded" onPress={ulozCisla}>
 					<Text className="text-active">{"Uložiť čísla".toLocaleUpperCase()}</Text>
