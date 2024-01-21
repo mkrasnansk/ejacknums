@@ -29,7 +29,8 @@ export const HistoriaList = () => {
 		const winningSecond = winningMemo.numbers.slice(5, 7);
 		const tipNumsMain = nums.slice(0, 5);
 		const tipNumsSecond = nums.slice(5, 7);
-
+console.log(winningMain)
+console.log(tipNumsMain)
 		const checkMain = winningMain.map((e) => {
 			return tipNumsMain.includes(e) ? e : null;
 		});
@@ -49,7 +50,7 @@ export const HistoriaList = () => {
 								<View key={item.id} className="flex flex-row justify-between items-end mx-1  border-primary p-1 rounded mb-1">
 									<View className="flex flex-row p-2">
 										<TouchableOpacity className="mr-3" onPress={() => likeCislo(item.id)}>
-											<IconComponent name="faGem" color={item.like ? colors.active : "#ccc"} size={20} />
+											<IconComponent name="faGem" color={item.like ? colors.primary : "#ccc"} size={20} />
 										</TouchableOpacity>
 										<TouchableOpacity onPress={() => checkCislo(item.nums)}>
 											<IconComponent name="faMoneyBill1" color={colors.primary} size={20} />
@@ -84,24 +85,26 @@ export const HistoriaList = () => {
 						}}
 					>
 						<Pressable className="bg-transparent" onPress={() => setModalVisible(!modalVisible)}>
-							<View className="flex flex-row items-center justify-center h-full shadow-lg ">
-								<View className="flex flex-col bg-secondary p-5 rounded-xl">
-									<Text className="text-lg">Vyzrebovane cisla</Text>
+							<View className="flex flex-row items-center justify-center h-full shadow-lg  ">
+								<View className="flex flex-col bg-background p-5 rounded-xl">
+									<Text className="text-lg text-light text-center">Vyžrebované čísla</Text>
+									<Text className=" text-center text-light">{winningMemo.date}</Text>
 									<View className="flex flex-row space-x-2 space-y-1  items-end mb-4  ">
 										{winningMemo.numbers.map((e, idx) => {
 											return (
 												<View key={idx}>
-													<InputStyled val={!!e ? e : "-"} size={1} />
+													<InputStyled style={{backgroundColor:colors.light}} val={!!e ? e : "-"} size={1} />
 												</View>
 											);
 										})}
 									</View>
-									<Text className="text-lg">Uhadol si cisla</Text>
-									<View className="flex flex-row space-x-2 space-y-1 justify-between items-end  ">
+									<Text className="text-lg text-center text-light">Uhádol si tieto čísla</Text>
+									<Text className=" text-center text-light">{winningMemo.date}</Text>
+									<View className="flex flex-row space-x-2 space-y-1 justify-between items-end">
 										{modalData.numbers.map((e, idx) => {
 											return (
 												<View key={idx}>
-													<InputStyled val={!!e ? e : "---"} size={1} />
+													<InputStyled style={{backgroundColor:colors.light, color:'red'}} val={!!e ? e : "---"} size={1} />
 												</View>
 											);
 										})}
