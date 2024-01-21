@@ -1,51 +1,40 @@
 {
-  "expo": {
-    "name": "ejacknums",
-    "slug": "ejacknums",
-    "scheme": "ejacknums",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#265b97"
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "ios": {
-      "supportsTablet": true,
-      "runtimeVersion": {
-        "policy": "appVersion"
-      }
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#265b97"
-      },
-      "package": "com.mkrasnansk.ejacknums",
-      "runtimeVersion": "1.0.0"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png",
-      "bundler": "metro"
-    },
-    "plugins": [
-      "expo-router"
-    ],
-    "extra": {
-      "router": {
-        "origin": false
-      },
-      "eas": {
-        "projectId": "b60b2a4e-39cf-4b39-8284-475c2d69e512"
-      }
-    },
-    "updates": {
-      "url": "https://u.expo.dev/b60b2a4e-39cf-4b39-8284-475c2d69e512"
-    }
-  }
+	"expo": {
+		"name": "ejacknums",
+		"slug": "ejacknums",
+		"scheme": "ejacknums",
+		"version": "1.0.0",
+		"orientation": "portrait",
+		"icon": "./assets/icon.png",
+		"userInterfaceStyle": "light",
+		"splash": {
+			"image": "./assets/splash.png",
+			"resizeMode": "contain",
+			"backgroundColor": "#265b97"
+		},
+		"assetBundlePatterns": ["**/*"],
+		"ios": {
+			"supportsTablet": true
+		},
+		"android": {
+			"adaptiveIcon": {
+				"foregroundImage": "./assets/adaptive-icon.png",
+				"backgroundColor": "#265b97"
+			},
+			"package": "com.mkrasnansk.ejacknums"
+		},
+		"web": {
+			"favicon": "./assets/favicon.png",
+			"bundler": "metro"
+		},
+		"plugins": [
+			"expo-router",
+			[
+				"expo-camera",
+				{
+					"cameraPermission": "Allow $(ejacknums) to access your camera."
+				}
+			]
+		]
+	}
 }

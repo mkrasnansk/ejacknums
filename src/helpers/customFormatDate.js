@@ -1,4 +1,4 @@
-export const customFormatDate = () => {
+export const customFormatDate = (date = null) => {
 	const options = {
 		year: "numeric",
 		month: "numeric",
@@ -10,6 +10,6 @@ export const customFormatDate = () => {
 		weekday: "long", // zobrazí deň v týždni (napr. "pondelok")
 	};
 
-	const formattedDate = new Date().toLocaleString("sk-SK", options);
+	const formattedDate = new Date(!!date && date).toLocaleString("sk-SK", options);
 	return formattedDate;
 };
