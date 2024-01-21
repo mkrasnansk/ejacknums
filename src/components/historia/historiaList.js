@@ -29,8 +29,6 @@ export const HistoriaList = () => {
 		const winningSecond = winningMemo.numbers.slice(5, 7);
 		const tipNumsMain = nums.slice(0, 5);
 		const tipNumsSecond = nums.slice(5, 7);
-console.log(winningMain)
-console.log(tipNumsMain)
 		const checkMain = winningMain.map((e) => {
 			return tipNumsMain.includes(e) ? e : null;
 		});
@@ -76,7 +74,7 @@ console.log(tipNumsMain)
 						})}
 					</ScrollView>
 					<Modal
-						animationType="hide"
+						animationType="slide"
 						transparent={true}
 						visible={modalVisible}
 						onRequestClose={() => {
@@ -84,8 +82,8 @@ console.log(tipNumsMain)
 							setModalVisible(!modalVisible);
 						}}
 					>
-						<Pressable className="bg-transparent" onPress={() => setModalVisible(!modalVisible)}>
-							<View className="flex flex-row items-center justify-center h-full shadow-lg  ">
+						<Pressable className="flex flex-col h-full " onPress={() => setModalVisible(!modalVisible)}>
+							<View className="flex flex-row items-end justify-center shadow-lg absolute bottom-0 left-0 right-0  bg-primary ">
 								<View className="flex flex-col bg-background p-5 rounded-xl">
 									<Text className="text-lg text-light text-center">Vyžrebované čísla</Text>
 									<Text className=" text-center text-light">{winningMemo.date}</Text>
@@ -93,18 +91,17 @@ console.log(tipNumsMain)
 										{winningMemo.numbers.map((e, idx) => {
 											return (
 												<View key={idx}>
-													<InputStyled style={{backgroundColor:colors.light}} val={!!e ? e : "-"} size={1} />
+													<InputStyled style={{ backgroundColor: colors.light }} val={!!e ? e : "-"} size={1} />
 												</View>
 											);
 										})}
 									</View>
 									<Text className="text-lg text-center text-light">Uhádol si tieto čísla</Text>
-									<Text className=" text-center text-light">{winningMemo.date}</Text>
 									<View className="flex flex-row space-x-2 space-y-1 justify-between items-end">
 										{modalData.numbers.map((e, idx) => {
 											return (
 												<View key={idx}>
-													<InputStyled style={{backgroundColor:colors.light, color:'red'}} val={!!e ? e : "---"} size={1} />
+													<InputStyled style={{ backgroundColor: colors.light, color: "red" }} val={!!e ? e : "---"} size={1} />
 												</View>
 											);
 										})}

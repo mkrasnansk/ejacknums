@@ -24,7 +24,6 @@ export const LotteryContainer = () => {
 						})}
 				</View>
 			</View>
-
 			<View className="flex flex-col space-y-3 mb-4 items-center ">
 				<View>
 					<Text className="text-primary text-lg text-center">EURO JACKPOT</Text>
