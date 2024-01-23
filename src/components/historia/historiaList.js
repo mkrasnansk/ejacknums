@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { removeHistoryNumberById, updateHistoryNumberById } from "../../store/features/numbers/historyNumbersSlice";
 import IconComponent from "../IconComponent";
 import { InputStyled } from "../InputStyled";
+import { customFormatDate } from "../../helpers/customFormatDate";
 
 export const HistoriaList = () => {
 	const colors = useSelector((state) => state.themeColors);
@@ -25,8 +26,8 @@ export const HistoriaList = () => {
 		list.map((e) => e.id === id && dispatch(updateHistoryNumberById({ ...e, like: !e.like })));
 	};
 	const checkCislo = (nums) => {
-		const winningMain = winningMemo.numbers.slice(0, 5);
-		const winningSecond = winningMemo.numbers.slice(5, 7);
+		const winningMain = winningMemo.numbers.slice(0, 5).sort((a,b)=>a-b);
+		const winningSecond = winningMemo.numbers.slice(5, 7).sort((a,b)=>a-b);
 		const tipNumsMain = nums.slice(0, 5);
 		const tipNumsSecond = nums.slice(5, 7);
 		const checkMain = winningMain.map((e) => {
@@ -86,9 +87,16 @@ export const HistoriaList = () => {
 							<View className="flex flex-row items-end justify-center shadow-lg absolute bottom-0 left-0 right-0  bg-primary ">
 								<View className="flex flex-col bg-background p-5 rounded-xl">
 									<Text className="text-lg text-light text-center">Vyžrebované čísla</Text>
-									<Text className=" text-center text-light">{winningMemo.date}</Text>
+									<Text className=" text-center text-light">{customFormatDate(winningMemo.date)}</Text>
 									<View className="flex flex-row space-x-2 space-y-1  items-end mb-4  ">
-										{winningMemo.numbers.map((e, idx) => {
+										{winningMemo.numbers.slice(0,5).sort((a,b)=>a-b).map((e, idx) => {
+											return (
+												<View key={idx}>
+													<InputStyled style={{ backgroundColor: colors.light }} val={!!e ? e : "-"} size={1} />
+												</View>
+											);
+										})}
+										{winningMemo.numbers.slice(5,7).sort((a,b)=>a-b).map((e, idx) => {
 											return (
 												<View key={idx}>
 													<InputStyled style={{ backgroundColor: colors.light }} val={!!e ? e : "-"} size={1} />

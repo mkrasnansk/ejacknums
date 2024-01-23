@@ -1,15 +1,7 @@
-export const customFormatDate = (date = null) => {
-	const options = {
-		year: "numeric",
-		month: "numeric",
-		day: "numeric",
-		hour: "numeric",
-		minute: "numeric",
-		second: "numeric",
-		hour12: false,
-		weekday: "long", // zobrazí deň v týždni (napr. "pondelok")
-	};
+import moment from "moment";
+import "moment/locale/sk";
 
-	const formattedDate = new Date(!!date && date).toLocaleString("sk-SK", options);
-	return formattedDate;
+export const customFormatDate = (date = null) => {
+	const withDateOrWithout = !!date ? moment(date.replace(/[\s.]/g, ""), "DD/MM/YYYY").format("dddd DD. MM. YYYY") : moment(new Date()).format("dddd DD. MM. YYYY hh:mm");
+	return withDateOrWithout;
 };
