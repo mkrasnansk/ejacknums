@@ -56,8 +56,6 @@ export const BarcodeScanner = () => {
 					<View className="flex-1">
 						{!!power && (
 							<Camera
-								onCameraError={(e) => console.log("ERR camera", e)}
-								onCameraReady={(e) => console.log("ready", e)}
 								type={Camera.Constants.Type.back}
 								className='flex-1'
 								ratio={"4:3"}
