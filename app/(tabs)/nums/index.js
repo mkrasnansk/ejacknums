@@ -9,7 +9,7 @@ const NumsTab = () => {
 	return (
 		<View>
 			<ScrollView>
-				<View className="flex-1 justify-center items-center z-10 " style={{ backgroundColor: "transparent" }}>
+				<View className="flex-1  justify-center items-center z-10 " style={{ backgroundColor: "transparent" }}>
 					<Header name="EuroJackpot" />
 
 					<ResultNumbers />

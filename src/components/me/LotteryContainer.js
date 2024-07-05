@@ -14,7 +14,7 @@ export const LotteryContainer = () => {
 					{!!memoriNumbers.date && <Text className="text-primary text-center">{memoriNumbers.date}</Text>}
 				</View>
 				<View className="flex flex-row space-x-1 ">
-					{memoriNumbers.numbers.length &&
+					{!!memoriNumbers.numbers.length &&
 						memoriNumbers.numbers.map((num, idx) => {
 							return (
 								<View key={idx} className={idx === 5 || idx === 6 ? "border-solid border-2  p-2 px-3 rounded-lg" : "border-solid border-2 border-primary p-2 px-3 rounded-lg"}>
