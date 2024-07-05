@@ -33,15 +33,6 @@
 			"favicon": "./assets/favicon.png",
 			"bundler": "metro"
 		},
-		"plugins": [
-			"expo-router",
-			[
-				"expo-barcode-scanner",
-				{
-					"cameraPermission": "Allow $(ejacknums) to access your camera."
-				}
-			]
-		],
 		"extra": {
 			"router": {
 				"origin": false
