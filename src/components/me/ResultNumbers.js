@@ -1,20 +1,34 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Text, View } from "react-native";
 import { useDispatch } from "react-redux";
-import { fetchResult } from "../../helpers/fetchResults";
 import { setWinningNumbers } from "../../store/features/numbers/winningNumbersSlice";
 import { InputStyled } from "../InputStyled";
 import { customFormatDate } from "../../helpers/customFormatDate";
+import { fetchResult } from "../../helpers/fetchResults";
+
 export const ResultNumbers = () => {
 	const [vyzrebovane, setVyzrebovane] = useState([]);
 	const [resDate, setResDate] = useState(null);
 	const dispatch = useDispatch();
+	const webViewRef = useRef(null);
 	useEffect(() => {
-		fetchResult().then((e) => {
-			setVyzrebovane(e.resNum);
-			setResDate(e.resDate);
-			dispatch(setWinningNumbers({ nums: e.resNum, date: e.resDate }));
-		});
+		console.log("start");
+		try {
+			fetchResult()
+				.then((e) => {
+					//  const rootNode = DomSelector(e);
+					// const rootNode = HTMLParser.parse(e).getElementById("results");
+					// console.log(rootNode);
+					// console.log(rootNode);
+					console.log("end res ");
+				})
+				.catch((err) => console.log(err, "EER"));
+			// setVyzrebovane(fetchres.resNum);
+			// setResDate(fetchres.resDate);
+			// dispatch(setWinningNumbers({ nums: fetchres.resNum, date: fetchres.resDate }));
+		} catch (error) {
+			console.log("e start");
+		}
 	}, []);
 	return (
 		<View className="flex flex-col space-y-3 mb-4 items-center ">
