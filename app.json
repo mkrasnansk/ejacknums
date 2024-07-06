@@ -1,48 +1,58 @@
 {
-	"expo": {
-		"name": "ejacknums",
-		"slug": "ejacknums",
-		"scheme": "ejacknums",
-		"version": "1.0.3",
-		"orientation": "portrait",
-		"icon": "./assets/icon.png",
-		"userInterfaceStyle": "light",
-		"splash": {
-			"image": "./assets/splash.png",
-			"resizeMode": "contain",
-			"backgroundColor": "#265b97"
-		},
-		"assetBundlePatterns": ["**/*"],
-		"ios": {
-			"supportsTablet": true,
-			"runtimeVersion": {
-				"policy": "appVersion"
-			}
-		},
-		"android": {
-			"adaptiveIcon": {
-				"foregroundImage": "./assets/adaptive-icon.png",
-				"backgroundColor": "#265b97"
-			},
-			"package": "com.mkrasnansk.ejacknums",
-			"runtimeVersion": "1.0.4",
-			"versionCode": 4 ,
-			"versionName": "0.0.4"
-		},
-		"web": {
-			"favicon": "./assets/favicon.png",
-			"bundler": "metro"
-		},
-		"extra": {
-			"router": {
-				"origin": false
-			},
-			"eas": {
-				"projectId": "b60b2a4e-39cf-4b39-8284-475c2d69e512"
-			}
-		},
-		"updates": {
-			"url": "https://u.expo.dev/b60b2a4e-39cf-4b39-8284-475c2d69e512"
-		}
-	}
+  "expo": {
+    "name": "ejacknums",
+    "slug": "ejacknums",
+    "scheme": "ejacknums",
+    "version": "1.0.5",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#265b97"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#265b97"
+      },
+      "package": "com.mkrasnansk.ejacknums",
+      "runtimeVersion": "1.0.5",
+      "versionCode": 5,
+      "versionName": "0.0.5",
+      "build": {
+        "development": {
+          "developmentClient": true,
+          "distribution": "internal"
+        },
+        "preview": {
+          "distribution": "internal"
+        },
+        "production": {}
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "b60b2a4e-39cf-4b39-8284-475c2d69e512"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/b60b2a4e-39cf-4b39-8284-475c2d69e512"
+    }
+  }
 }
