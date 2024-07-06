@@ -13,6 +13,18 @@
       "backgroundColor": "#265b97"
     },
     "assetBundlePatterns": ["**/*"],
+    "build": {
+      "development": {
+        "developmentClient": true,
+        "distribution": "internal"
+      },
+      "preview": {
+        "distribution": "internal"
+      },
+      "production": {
+        "channel": "production"
+      }
+    },
     "ios": {
       "supportsTablet": true,
       "runtimeVersion": {
@@ -27,17 +39,7 @@
       "package": "com.mkrasnansk.ejacknums",
       "runtimeVersion": "1.0.5",
       "versionCode": 5,
-      "versionName": "0.0.5",
-      "build": {
-        "development": {
-          "developmentClient": true,
-          "distribution": "internal"
-        },
-        "preview": {
-          "distribution": "internal"
-        },
-        "production": {}
-      }
+      "versionName": "0.0.5"
     },
     "web": {
       "favicon": "./assets/favicon.png",
