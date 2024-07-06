@@ -22,20 +22,20 @@ export const ResultNumbers = () => {
       .catch((err) => console.log(err, "EER"));
   }, []);
   return (
-    <View className="flex flex-col space-y-3 mb-4 items-center ">
+    <View className="flex flex-col space-y-3 mb-4 mt-10 items-center ">
       <View className="p-2">
-        <Text className="text-primary text-lg text-center">
+        <Text className="text-basic-base text-lg text-center">
           Vyžrebované čísla
         </Text>
       </View>
       {!!vyzrebovane.length && (
-        <View className="flex flex-row space-x-2 ">
+        <View className="flex flex-row gap-3 ">
           {vyzrebovane
             .slice(0, 5)
             .sort((a, b) => a - b)
             .map((e, idx) => {
               return (
-                <View key={idx}>
+                <View key={idx} className="border border-basic-base ">
                   <InputStyled val={e} size={1} />
                 </View>
               );
@@ -45,8 +45,12 @@ export const ResultNumbers = () => {
             .sort((a, b) => a - b)
             .map((e, idx) => {
               return (
-                <View key={idx}>
-                  <InputStyled val={e} size={1} />
+                <View key={idx} className="border border-surfaces-brand-base ">
+                  <InputStyled
+                    val={e}
+                    size={1}
+                    textColor="text-surfaces-brand-base"
+                  />
                 </View>
               );
             })}

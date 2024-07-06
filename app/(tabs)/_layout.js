@@ -1,5 +1,11 @@
 import { Tabs } from "expo-router";
-import { ImageBackground, StatusBar, StyleSheet, View } from "react-native";
+import {
+  ImageBackground,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import IconComponent from "../../src/components/IconComponent";
 import { useAssets } from "expo-asset";
@@ -8,6 +14,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { Provider } from "react-redux";
 import { persistor, store } from "../../src/store/store";
 import "../../global.css";
+import { cn } from "../../src/helpers/utils";
 
 const image = { uri: "../../assets/bg1.svg" };
 const TabsLayout = () => {
@@ -21,71 +28,104 @@ const TabsLayout = () => {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <SafeAreaProvider>
-          <View className="flex flex-col h-full">
-              <Tabs
-                screenOptions={{
-                  tabBarActiveTintColor: "#8cd0f7",
-                  tabBarInactiveTintColor: "#3aa2df",
-                  headerShown: false,
-                  tabBarStyle: {
-                    height: 60,
-                    backgroundColor: "#265b97",
-                  },
-                  tabBarLabelStyle: {
-                    fontSize: 13,
-                    fontWeight: "bold",
-                    marginBottom: 10,
-                    lineHeight: 25,
-                  },
+          <View className="flex flex-col h-full relative">
+            <View className="bg-basic-base  w-[1650] rounded-full h-[1500] absolute -left-[600] -bottom-[1428] z-20"></View>
+            {/* <View className="bg-basic-base  w-full rounded-full h-24 absolute right-2/3 bottom-0 z-20">
+              <Text className="text-basic-base font-bold  text-xl font-sans absolute left-full">
+                Terazky
+              </Text>
+            </View> */}
+            <Tabs
+              screenOptions={{
+                tabBarActiveTintColor: "#8cd0f7",
+                tabBarInactiveTintColor: "#3aa2df",
+                headerShown: false,
+                tabBarStyle: {
+                  height: 60,
+                  backgroundColor: "#5a6472",
+                  padding: 10,
+                  zIndex: 3000,
+                  borderTopColor: "#5a6472",
+                  elevation: 0,
+                  borderRadius: 30,
+                },
+              }}
+            >
+              <Tabs.Screen
+                className=""
+                name="nums"
+                options={{
+                  tabBarLabel: ({ focused }) => (
+                    <Text
+                      className={cn(
+                        focused ? "text-[#8cd0f7] " : "text-[#3aa2df]",
+                        "mb-2 z-50"
+                      )}
+                    >
+                      EuroJackpot
+                    </Text>
+                  ),
+                  title: "EuroJackpot",
+                  tabBarIcon: (color) => (
+                    <IconComponent
+                      name="faTrophy"
+                      size={22}
+                      color={color.color}
+                      isSolid
+                    />
+                  ),
                 }}
-              >
-                <Tabs.Screen
-                  name="nums"
-                  options={{
-                    tabBarLabel: "EuroJackpot",
-                    title: "EuroJackpot",
-                    tabBarIcon: (color) => (
-                      <IconComponent
-                        name="faChessKnight"
-                        size={22}
-                        color={color.color}
-                        cls={"p-3 bg-primary rounded-full"}
-                      />
-                    ),
-                  }}
-                />
-                <Tabs.Screen
-                  name="historia"
-                  options={{
-                    tabBarLabel: "Historia",
-                    title: "Historia",
-                    tabBarIcon: (color) => (
-                      <IconComponent
-                        name="faChartBar"
-                        size={22}
-                        color={color.color}
-                        cls={"p-3 bg-primary rounded-full"}
-                      />
-                    ),
-                  }}
-                />
-                <Tabs.Screen
-                  name="dev"
-                  options={{
-                    tabBarLabel: "Dev",
-                    title: "Develop by",
-                    tabBarIcon: (color) => (
-                      <IconComponent
-                        name="faLightbulb"
-                        size={22}
-                        color={color.color}
-                        cls={"p-3 bg-primary rounded-full"}
-                      />
-                    ),
-                  }}
-                />
-              </Tabs>
-              <StatusBar backgroundColor="var(--basic-base)" />
+              />
+              <Tabs.Screen
+                name="historia"
+                options={{
+                  tabBarLabel: ({ focused }) => (
+                    <Text
+                      className={cn(
+                        focused ? "text-[#8cd0f7] " : "text-[#3aa2df]",
+                        "mb-2"
+                      )}
+                    >
+                      History
+                    </Text>
+                  ),
+                  title: "Historia",
+                  tabBarIcon: (color) => (
+                    <IconComponent
+                      name="faDatabase"
+                      size={22}
+                      color={color.color}
+                      isSolid
+                    />
+                  ),
+                }}
+              />
+              <Tabs.Screen
+                name="dev"
+                options={{
+                  tabBarLabel: ({ focused }) => (
+                    <Text
+                      className={cn(
+                        focused ? "text-[#8cd0f7] " : "text-[#3aa2df]",
+                        "mb-2"
+                      )}
+                    >
+                      Dx Tips
+                    </Text>
+                  ),
+                  title: "Develop by",
+                  tabBarIcon: (color) => (
+                    <IconComponent
+                      name="faCircleDollarToSlot"
+                      size={22}
+                      color={color.color}
+                      isSolid
+                    />
+                  ),
+                }}
+              />
+            </Tabs>
+            <StatusBar className="bg-basic-base" />
           </View>
         </SafeAreaProvider>
       </PersistGate>

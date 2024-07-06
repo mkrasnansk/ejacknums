@@ -12,7 +12,7 @@ export const Header = ({ name }) => {
         headerShown: true,
         title: name,
         headerStyle: {
-          backgroundColor: "#265b97",
+          backgroundColor: "#5a6472",
           align: "center",
         },
         headerTitleStyle: {

@@ -3,7 +3,7 @@ import { Header } from "../../../src/components/tabs/header";
 const HistoriaTab = () => {
 	return (
 		<>
-			<Header name="Historia" />
+			<Header name="EuroJackpot History" />
 			<HistoriaList />
 		</>
 	);

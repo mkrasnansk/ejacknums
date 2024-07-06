@@ -6,8 +6,8 @@ import rootReducer from "./reducers";
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
-  whitelist: ["saveNumbers",'historyNumbers','winningNumbers'],
-  blacklist: [],
+  whitelist: ["saveNumbers",'winningNumbers'],
+  blacklist: ['historyNumbers'],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({

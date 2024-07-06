@@ -1,9 +1,7 @@
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { LotteryContainer } from "../../../src/components/me/LotteryContainer";
 import { ResultNumbers } from "../../../src/components/me/ResultNumbers";
 import { Header } from "../../../src/components/tabs/header";
-import { MyNumbers } from "../../../src/components/me/MyNumbers";
-import { ScrollView } from "react-native";
 
 const NumsTab = () => {
 	return (
