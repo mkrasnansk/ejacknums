@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import { Provider } from "react-redux";
 import { persistor, store } from "../../src/store/store";
-import "../../global.css";
+import "../../src/global.css";
 import { cn } from "../../src/helpers/utils";
 
 const image = { uri: "../../assets/bg1.svg" };
