@@ -5,11 +5,12 @@ import {
   StyleSheet,
   Text,
   View,
+  Animated,
 } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import IconComponent from "../../src/components/IconComponent";
 import { useAssets } from "expo-asset";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PersistGate } from "redux-persist/integration/react";
 import { Provider } from "react-redux";
 import { persistor, store } from "../../src/store/store";
@@ -18,18 +19,47 @@ import { cn } from "../../src/helpers/utils";
 
 const image = { uri: "../../assets/bg1.svg" };
 const TabsLayout = () => {
+  const translateXAnimation = useRef(new Animated.Value(0)).current;
   const [assets] = useAssets([require("../../assets/bg1.svg")]);
   const [imgSrc, setImgSrc] = useState(null);
   useEffect(() => {
     assets && setImgSrc(assets[0]);
   }, [assets]);
 
+  useEffect(() => {
+    const loopAnimation = () => {
+      Animated.timing(translateXAnimation, {
+        toValue: -100, // Move 100px to the right
+        duration: 8000,
+        useNativeDriver: true,
+      }).start(() => {
+        Animated.timing(translateXAnimation, {
+          toValue: 0, // Move back to the original position
+          duration: 8000,
+          useNativeDriver: true,
+        }).start(loopAnimation); // Call itself to loop
+      });
+    };
+
+    loopAnimation(); // Start the loop
+
+    return () => {
+      // Cleanup function to stop the animation when the component unmounts
+      translateXAnimation.stopAnimation();
+    };
+  }, []);
+
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <SafeAreaProvider>
           <View className="flex flex-col h-full relative">
-            <View className="bg-basic-base  w-[1650] rounded-full h-[1500] absolute -left-[600] -bottom-[1428] z-20"></View>
+            <Animated.View
+              style={{
+                transform: [{ translateX: translateXAnimation }], // Use translateX for horizontal movement
+              }}
+              className="bg-basic-base  w-[1700] rounded-full h-[1490] absolute -left-[600] -bottom-[1425] z-20"
+            ></Animated.View>
             {/* <View className="bg-basic-base  w-full rounded-full h-24 absolute right-2/3 bottom-0 z-20">
               <Text className="text-basic-base font-bold  text-xl font-sans absolute left-full">
                 Terazky
@@ -42,10 +72,10 @@ const TabsLayout = () => {
                 headerShown: false,
                 tabBarStyle: {
                   height: 60,
-                  backgroundColor: "#5a6472",
+                  backgroundColor: "transparent",
                   padding: 10,
                   zIndex: 3000,
-                  borderTopColor: "#5a6472",
+                  borderTopColor: "transparent",
                   elevation: 0,
                   borderRadius: 30,
                 },

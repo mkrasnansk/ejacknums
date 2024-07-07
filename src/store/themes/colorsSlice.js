@@ -9,6 +9,7 @@ const initialState = {
 	inactive: "#3aa2df",
 	danger: "#AC2626",
 	background: "#265b97",
+	success: "#1c9c4f",
 };
 
 export const colorsSlice = createSlice({

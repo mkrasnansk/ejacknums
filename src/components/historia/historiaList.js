@@ -42,7 +42,7 @@ export const HistoriaList = () => {
         dispatch(updateHistoryNumberById({ ...e, like: !e.like }))
     );
   };
-  const checkCislo = (nums) => {
+  const checkWithoutAttend = (nums) => {
     const winningMain = winningMemo.numbers.slice(0, 5).sort((a, b) => a - b);
     const winningSecond = winningMemo.numbers.slice(5, 7).sort((a, b) => a - b);
     const tipNumsMain = nums.slice(0, 5);
@@ -53,7 +53,11 @@ export const HistoriaList = () => {
     const checkSecond = winningSecond.map((e) => {
       return tipNumsSecond.includes(e) ? e : null;
     });
-    setModalData({ numbers: [...checkMain, ...checkSecond] });
+    return { numbers: [...checkMain, ...checkSecond] };
+  };
+  const checkCislo = (nums) => {
+    const res = checkWithoutAttend(nums);
+    setModalData(res);
     setModalVisible(true);
   };
   return (
@@ -62,27 +66,42 @@ export const HistoriaList = () => {
         <View>
           <ScrollView className="my-4 divide-y">
             {list.map((item, idx) => {
+              const check = checkWithoutAttend(item.nums);
+              {/* console.log(check, "check chceck"); */}
+              let count = 0;
+              const lenNums = check.numbers.map((e) => !!e && count++);
+              {/* console.log(count); */}
               return (
                 <View
                   key={item.id}
                   className="flex-1 items-center justify-center"
                 >
-                  <View className="w-10/12 flex flex-row justify-between items-center mx-1  border-basic-base p-1 rounded mb-1">
+                  <View className="w-11/12 flex flex-row justify-between items-center mx-1  border-basic-base p-1 rounded mb-1">
+                    <View>
+                      <TouchableOpacity onPress={() => checkCislo(item.nums)}>
+                        <View className="flex flex-col items-center">
+                          <IconComponent
+                            name={
+                              count > 2 ? "faThumbsUp" : "faHandMiddleFinger"
+                            }
+                            size={20}
+                            isSolid
+                            color={count > 2 ? colors.success : colors.danger}
+                          />
+                          <Text className="text-[7px]">
+                            {count > 2 ? "vítaz" : "smola"}
+                          </Text>
+                        </View>
+                      </TouchableOpacity>
+                    </View>
                     {!!item.detailDate && (
                       <DateItem date={item.date} detail={item.detailDate} />
                     )}
-                    <View className="flex flex-row gap-3 p-2">
+                    <View>
                       <TouchableOpacity onPress={() => likeCislo(item.id)}>
                         <IconComponent
                           name="faGem"
                           color={item.like ? colors.primary : "#ccc"}
-                          size={20}
-                        />
-                      </TouchableOpacity>
-                      <TouchableOpacity onPress={() => checkCislo(item.nums)}>
-                        <IconComponent
-                          name="faMoneyBill1"
-                          color={colors.primary}
                           size={20}
                         />
                       </TouchableOpacity>
@@ -97,9 +116,11 @@ export const HistoriaList = () => {
                                 val={e}
                                 size={1}
                                 textColor={
-                                  idx > 4
-                                    ? "text-xl text-surfaces-brand-base font-bold"
-                                    : "text-xl text-basic-base font-bold"
+                                  check.numbers.includes(e)
+                                    ? "text-base text-success font-bold"
+                                    : idx > 4
+                                    ? "text-base text-surfaces-brand-base font-bold"
+                                    : "text-base text-basic-base font-bold"
                                 }
                               />
                             </View>
@@ -128,7 +149,7 @@ export const HistoriaList = () => {
             transparent={true}
             visible={modalVisible}
             onRequestClose={() => {
-              Alert.alert("Modal has been closed.");
+              // Alert.alert("Modal has been closed.");
               setModalVisible(!modalVisible);
             }}
           >

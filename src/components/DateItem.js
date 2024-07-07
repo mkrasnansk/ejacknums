@@ -2,7 +2,6 @@ import { View, Text } from "react-native";
 import React from "react";
 
 export default function DateItem({ date, detail = null }) {
-  console.log(detail);
   return !!detail ? (
     <View className="flex flex-row border border-borders-basic-subdued items-center">
       <View className="border-r h-full p-0.5 border-borders-basic-subdued">
@@ -21,13 +20,13 @@ export default function DateItem({ date, detail = null }) {
       <View className="flex flex-col items-center border-r  border-borders-basic-subdued ">
         <View className="flex flex-row items-center border-b  border-borders-basic-subdued ">
           <View className="border-r  p-0.5 border-borders-basic-subdued">
-            <Text className="text-center text-[5px] font-thin">day</Text>
+            <Text className="text-center text-[5px] font-thin">deň</Text>
             <Text className="text-center  text-xs font-light">
               {detail.day}
             </Text>
           </View>
           <View className="p-0.5">
-            <Text className="text-center text-[5px] font-thin">month</Text>
+            <Text className="text-center text-[5px] font-thin">mesiac</Text>
             <Text className="text-center  text-xs font-light">
               {detail.month}
             </Text>

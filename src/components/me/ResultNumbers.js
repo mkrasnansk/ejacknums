@@ -18,7 +18,6 @@ export const ResultNumbers = () => {
     setLoading(true);
     const fetchres = fetchResult()
       .then((e) => {
-        console.log(e);
         setVyzrebovane(e.resNum.map((n) => Number(n)));
         setResDate(e.resDate);
         dispatch(setWinningNumbers({ nums: e.resNum, date: e.resDate }));
