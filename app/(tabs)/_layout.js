@@ -155,7 +155,7 @@ const TabsLayout = () => {
                 }}
               />
             </Tabs>
-            <StatusBar className="bg-basic-base" />
+            <StatusBar backgroundColor="#5a6472" />
           </View>
         </SafeAreaProvider>
       </PersistGate>
