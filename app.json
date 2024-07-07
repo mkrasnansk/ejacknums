@@ -37,9 +37,9 @@
         "backgroundColor": "#265b97"
       },
       "package": "com.mkrasnansk.ejacknums",
-      "runtimeVersion": "1.0.6",
-      "versionCode": 6,
-      "versionName": "0.0.6"
+      "runtimeVersion": "1.0.7",
+      "versionCode": 7,
+      "versionName": "0.0.7"
     },
     "web": {
       "favicon": "./assets/favicon.png",
