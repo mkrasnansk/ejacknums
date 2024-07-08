@@ -1,15 +1,23 @@
-import { View, Text } from "react-native";
-import React from "react";
+import { View, Text, Pressable } from "react-native";
+import React, { useState } from "react";
 import Tip from "./tip/Tip";
 import { useSelector } from "react-redux";
+import AddButton from "./create/AddButton";
+import ModalCreate from "./create/ModalCreate";
 
 const DxTips = () => {
   const dataTips = useSelector((state) => state.tips.data);
+  const [modalVisible, setModalVisible] = useState(false);
   return (
-    <View className="flex-1 w-full p-2 gap-2 ">
+    <View className="flex-1 w-full h-full p-2 gap-2 relative">
       {dataTips.map((item, index) => {
         return <Tip tip={item} key={index} />;
       })}
+      <AddButton openForm={setModalVisible} />
+      <ModalCreate
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+      />
     </View>
   );
 };
