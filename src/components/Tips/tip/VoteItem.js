@@ -4,12 +4,11 @@ import Divider from "../../Divider";
 import IconComponent from "../../IconComponent";
 
 const VoteItem = ({ data }) => {
-  console.log(data);
   const [checked, setSelection] = useState(false);
   return (
     <View className="w-full">
       <View className="flex flex-row justify-between">
-        <Text>{data.titleTip}</Text>
+        <Text>{data.titletip}</Text>
         <View className="flex flex-row gap-2">
           <Text>
             Actual {data.votes} {data.votes > 1 ? "votes" : "vote"}
@@ -35,6 +34,7 @@ const VoteItem = ({ data }) => {
                 <Text className="text-xs">vote</Text>
               </View>
             </Pressable>
+
             {/* <Checkbox
               style={styles.checkbox}
               value={isSelected}

@@ -1,72 +1,76 @@
 import { createSlice } from "@reduxjs/toolkit";
-import uuid from "react-native-uuid";
+import moment from "moment";
 
-const dataTips = [
-  {
-    id: uuid.v4(),
-    title: "kto vyhra volby",
-    tipujucich: 4,
-    createDate:
-      new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString(),
-    endDate:
-      new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString(),
-    badge: 4,
-    finalTips: [
-      { id: 1, titleTip: "jozo", votes: 3, checked: false },
-      { id: 2, titleTip: "fero", votes: 1, checked: false },
-    ],
-  },
-  {
-    id: uuid.v4(),
-    title: "F1 2024 vitaz - monaco",
-    tipujucich: 9,
-    createDate:
-      new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString(),
-    endDate:
-      new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString(),
-    badge: 9,
-    finalTips: [
-      { id: 1, titleTip: "Hamilton", votes: 3, checked: false },
-      { id: 2, titleTip: "Perez", votes: 4, checked: false },
-      { id: 3, titleTip: "Alonzo", votes: 2, checked: false },
-    ],
-  },
-];
+// const dataTips = [
+//   {
+//     id: uuid.v4(),
+//     title: "kto vyhra volby",
+//     tipujucich: 4,
+//     createdate:
+//       new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString(),
+//     endDate:
+//       new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString(),
+//     badge: 4,
+//     finaltips: [
+//       { id: 1, titleTip: "jozo", votes: 3, checked: false },
+//       { id: 2, titleTip: "fero", votes: 1, checked: false },
+//     ],
+//   },
+// ];
 
 const initialState = {
-  data: dataTips,
+  data: [],
 };
 
 export const tipsSlice = createSlice({
   name: "tips",
   initialState,
   reducers: {
+    initTipsDb: (state, action) => {
+      if (action.payload.length) {
+        state.data = action.payload.map((e) => {
+          const finalTipsArr = !!e.finaltips
+            ? `[${e.finaltips.replaceAll("}", "},")}]`.replace(",]", "]")
+            : "[]";
+          return {
+            ...e,
+            finaltips: JSON.parse(finalTipsArr),
+          };
+        });
+      }
+    },
     duxCreateNewTip: (state, action) => {
       state.data = [
         ...state.data,
         {
-          id: uuid.v4(),
-          title: action.payload,
+          id: action.payload.id,
+          title: action.payload.title,
+          description: action.payload.description,
           tipujucich: 0,
-          createDate:
-            new Date().toLocaleDateString() +
-            " " +
-            new Date().toLocaleTimeString(),
-          endDate:
-            new Date().toLocaleDateString() +
-            " " +
-            new Date().toLocaleTimeString(),
-          badge: 0,
-          finalTips: [],
+          createdate: moment(),
+          budget: 0,
+          finaltips: [],
+          matchId: action.payload.id,
         },
       ];
     },
+    duxAddNewVote: (state, action) => {
+      state.data = state.data.map((e) => {
+        if (e.matchId === action.payload.id) {
+          e.finaltips.push(action.payload.vote);
+          return e;
+        } else {
+          return e;
+        }
+      });
+    },
     duxRemoveTip: (state, action) => {
-      state.data = state.data.filter((e) => e.id !== action.payload);
+      state.data = state.data.filter((e) => e.matchId !== action.payload);
     },
   },
 });
 
-export const { duxCreateNewTip, duxRemoveTip } = tipsSlice.actions;
+export const { duxCreateNewTip, duxRemoveTip, initTipsDb, duxAddNewVote } =
+  tipsSlice.actions;
 
 export default tipsSlice.reducer;

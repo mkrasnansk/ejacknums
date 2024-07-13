@@ -3,7 +3,6 @@ import React from "react";
 
 const AddButton = ({ openForm }) => {
   const handlePressNewTip = () => {
-    console.log("create new tip");
     openForm(true);
   };
 

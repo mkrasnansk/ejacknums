@@ -9,7 +9,7 @@ const Tip = ({ tip }) => {
   return (
     <View className="bg-white flex flex-col rounded ">
       <TipTitle title={tip.title} open={open} setOpen={setOpen} />
-      {open && <VotesContainer data={tip} />}
+      {open && <VotesContainer data={tip} tipId={tip.matchId} />}
     </View>
   );
 };

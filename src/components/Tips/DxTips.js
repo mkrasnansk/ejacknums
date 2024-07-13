@@ -13,6 +13,7 @@ const DxTips = () => {
       {dataTips.map((item, index) => {
         return <Tip tip={item} key={index} />;
       })}
+
       <AddButton openForm={setModalVisible} />
       <ModalCreate
         modalVisible={modalVisible}
