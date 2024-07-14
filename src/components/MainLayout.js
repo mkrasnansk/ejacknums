@@ -55,7 +55,7 @@ const MainLayout = () => {
           if (!e) {
             return;
           } else {
-            const userFromDb = e.find((u) => u.deviceid === user.deviceid);
+            const userFromDb = e.find((u) => u.deviceid === Application.getAndroidId());
             if (!userFromDb) {
               dispatch(initUserDb(null));
             } else {

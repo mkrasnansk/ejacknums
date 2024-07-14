@@ -52,7 +52,7 @@ const VotesContainer = ({ data, tipId }) => {
         <View>
           {!!finaltips.length &&
             finaltips.map((vote, index) => (
-              <VoteItem key={index} data={vote} />
+              <VoteItem key={index} data={vote} user={user} tipId={tipId} />
             ))}
         </View>
 
