@@ -4,6 +4,7 @@ import winningNumbersReducer from "./features/numbers/winningNumbersSlice";
 import historyNumbersReducer from "./features/numbers/historyNumbersSlice";
 import themeColorsReducer from "./themes/colorsSlice";
 import tipsReducer from "./features/tips/tipsSlice";
+import userReducer from "./features/user/userSlice";
 
 const rootReducer = combineReducers({
   saveNumbers: saveNumbersReducer,
@@ -11,5 +12,6 @@ const rootReducer = combineReducers({
   historyNumbers: historyNumbersReducer,
   winningNumbers: winningNumbersReducer,
   tips: tipsReducer,
+  user: userReducer,
 });
 export default rootReducer;

@@ -1,14 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
 import { Tabs } from "expo-router";
-import { Animated, StatusBar, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useRef } from "react";
+import { Animated, StatusBar, Text, View } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
 import IconComponent from "../../src/components/IconComponent";
 import { cn } from "../../src/helpers/utils";
-import { useDispatch } from "react-redux";
-import { useAssets } from "expo-asset";
-import { supabase } from "../utils/supabase";
 import { initTipsDb } from "../store/features/tips/tipsSlice";
-
-const image = { uri: "../../assets/bg1.svg" };
+import { supabase } from "../utils/supabase";
+import * as Application from "expo-application";
+import { initUserDb } from "../store/features/user/userSlice";
 
 const fetchData = async () => {
   const { data, error } = await supabase.from("dxtips").select("*");
@@ -20,12 +19,23 @@ const fetchData = async () => {
   }
 };
 
+const fetchUser = async () => {
+  const { data, error } = await supabase.from("users").select("*");
+  if (error) {
+    console.error("Error fetching users:", error.message);
+    return;
+  } else {
+    const actualDid = Application.getAndroidId();
+
+    console.log(actualDid, " | ", data);
+    return data;
+  }
+};
+
 const MainLayout = () => {
   const dispatch = useDispatch();
   const translateXAnimation = useRef(new Animated.Value(0)).current;
-  const [assets] = useAssets([require("../../assets/bg1.svg")]);
-  const [imgSrc, setImgSrc] = useState(null);
-
+  const user = useSelector((state) => state.user.data);
   useEffect(() => {
     try {
       fetchData()
@@ -39,27 +49,44 @@ const MainLayout = () => {
     } catch (error) {
       console.log(error, "catch TRY init supa");
     }
+    try {
+      fetchUser()
+        .then((e) => {
+          if (!e) {
+            return;
+          } else {
+            const userFromDb = e.find((u) => u.deviceid === user.deviceid);
+            if (!userFromDb) {
+              dispatch(initUserDb(null));
+            } else {
+              dispatch(initUserDb(userFromDb));
+            }
+          }
+        })
+        .catch((e) => console.log(e, "errr then catch init user"));
+    } catch (error) {
+      console.log(error, "catch TRY init user");
+    }
   }, []);
 
   useEffect(() => {
     const loopAnimation = () => {
       Animated.timing(translateXAnimation, {
-        toValue: -100, // Move 100px to the right
+        toValue: -100,
         duration: 8000,
         useNativeDriver: true,
       }).start(() => {
         Animated.timing(translateXAnimation, {
-          toValue: 0, // Move back to the original position
+          toValue: 0,
           duration: 8000,
           useNativeDriver: true,
-        }).start(loopAnimation); // Call itself to loop
+        }).start(loopAnimation);
       });
     };
 
-    loopAnimation(); // Start the loop
+    loopAnimation();
 
     return () => {
-      // Cleanup function to stop the animation when the component unmounts
       translateXAnimation.stopAnimation();
     };
   }, []);
@@ -67,15 +94,10 @@ const MainLayout = () => {
     <View className="flex flex-col h-full relative">
       <Animated.View
         style={{
-          transform: [{ translateX: translateXAnimation }], // Use translateX for horizontal movement
+          transform: [{ translateX: translateXAnimation }],
         }}
         className="bg-basic-base  w-[1700] rounded-full h-[1490] absolute -left-[600] -bottom-[1425] z-20"
       ></Animated.View>
-      {/* <View className="bg-basic-base  w-full rounded-full h-24 absolute right-2/3 bottom-0 z-20">
-              <Text className="text-basic-base font-bold  text-xl font-sans absolute left-full">
-                Terazky
-              </Text>
-            </View> */}
       <Tabs
         screenOptions={{
           tabBarActiveTintColor: "#8cd0f7",
@@ -172,13 +194,3 @@ const MainLayout = () => {
 };
 
 export default MainLayout;
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  image: {
-    flex: 1,
-    justifyContent: "center",
-    zIndex: 3000,
-  },
-});

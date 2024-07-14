@@ -1,7 +1,7 @@
 import moment from "moment/moment";
 import React, { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { duxRemoveTip } from "../../../store/features/tips/tipsSlice";
 import { supabase } from "../../../utils/supabase";
 import Divider from "../../Divider";
@@ -20,6 +20,7 @@ const removeInDb = async (id) => {
 
 const VotesContainer = ({ data, tipId }) => {
   const { finaltips } = data;
+  const user = useSelector((state) => state.user.data);
   const dispatch = useDispatch();
   const [modalVoteVisible, setModalVoteVisible] = useState(false);
 
@@ -27,7 +28,6 @@ const VotesContainer = ({ data, tipId }) => {
     dispatch(duxRemoveTip(tipId));
     removeInDb(tipId);
   };
-
 
   return (
     <>
@@ -57,13 +57,15 @@ const VotesContainer = ({ data, tipId }) => {
         </View>
 
         <View className="flex flex-row gap-2">
-          <TouchableOpacity onPress={handleRemoveNewTip}>
-            <View className="border border-icons-on-critical-subdued-base p-2 rounded-md">
-              <Text className="text-icons-on-critical-subdued-base">
-                Remove tip
-              </Text>
-            </View>
-          </TouchableOpacity>
+          {user.name.trim() === "Michal" && (
+            <TouchableOpacity onPress={handleRemoveNewTip}>
+              <View className="border border-icons-on-critical-subdued-base p-2 rounded-md">
+                <Text className="text-icons-on-critical-subdued-base">
+                  Remove tip
+                </Text>
+              </View>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity
             onPress={() => setModalVoteVisible(!modalVoteVisible)}
           >
