@@ -15,7 +15,8 @@
     "production": {
       "env": {
         "REACT_APP_FA_TOKEN": "C8FEDC8B-097B-4FB9-AF97-A4A28466DD4C"
-      }
+      },
+      "channel": "production"
     }
   },
   "submit": {

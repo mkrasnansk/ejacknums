@@ -3,7 +3,7 @@
     "name": "ejacknums",
     "slug": "ejacknums",
     "scheme": "ejacknums",
-    "version": "1.0.7",
+    "version": "1.0.9",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -37,9 +37,9 @@
         "backgroundColor": "#265b97"
       },
       "package": "com.mkrasnansk.ejacknums",
-      "runtimeVersion": "1.0.7",
-      "versionCode": 7,
-      "versionName": "0.0.7"
+      "runtimeVersion": "1.0.9",
+      "versionCode": 9,
+      "versionName": "0.0.9"
     },
     "web": {
       "favicon": "./assets/favicon.png",
