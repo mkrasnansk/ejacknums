@@ -9,7 +9,7 @@ export const userSlice = createSlice({
   initialState,
   reducers: {
     initUserDb: (state, action) => {
-      console.log(action.payload, "action.payload");
+      // console.log(action.payload, "action.payload");
       state.data = action.payload;
     },
   },

@@ -3,6 +3,11 @@ import React, { useEffect, useState } from "react";
 import Divider from "../../Divider";
 import IconComponent from "../../IconComponent";
 import { supabase } from "../../../utils/supabase";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  removeDeviceVote,
+  setDeviceVotes,
+} from "../../../store/features/tips/deviceVotesSlice";
 
 const getVoteCount = async (voteId, tipSubjectId) => {
   const { data, error } = await supabase.from("uservotes").select("*");
@@ -36,8 +41,6 @@ const removeVoteFromDb = async (user, voteId, tipSubjectId) => {
     did: user.deviceid, //device
     vid: voteId, //vote id
     sid: tipSubjectId, //subject alebo main tip id
-    //NEMAM PROCKU voteRemove
-    // TREBA ESTE NASTAVIT AK JE ZACEKNUTE TAK NEDOVOLI ZACEKNUT INE KYM ZACENKNUTIE NEZRUSIM CO ODMAZE AJ ZAZNAM Z DB
   });
   if (error) {
     console.error("Error fetching removeInDb:", error.message);
@@ -45,24 +48,35 @@ const removeVoteFromDb = async (user, voteId, tipSubjectId) => {
   }
 };
 
-const VoteItem = ({ data, user, tipId }) => {
-  const [checked, setSelection] = useState(false);
+const VoteItem = ({ data, user, tipId, isChecked, deviceVotes, allVotes }) => {
+  const ticketDeviceVotes = useSelector((state) => state.deviceVotes.data);
+  const [checked, setSelection] = useState(isChecked);
   const [count, setCount] = useState(Number(data.votes));
+  const dispatch = useDispatch();
 
   useEffect(() => {
     getVoteCount(data.id, tipId).then((e) => console.log(setCount(e.length)));
   }, []);
 
   const handleChangeVote = () => {
+    let someIsTrue = false;
 
-    // TU vyriesit najprv zacekovanie  az potom  pristupnit VZDY MOZE BYT IBA JEDEN ZACEKNUTY 
+    ticketDeviceVotes.map((vote) => {
+      if (someIsTrue) return;
+      someIsTrue = allVotes.some((e) => e.id === vote.voteId);
+    });
+
+    if (someIsTrue && !checked) return;
 
     setSelection(!checked);
+
     if (!checked) {
+      dispatch(setDeviceVotes({ voteId: data.id, tipId: tipId }));
       addVoteToDb(user, data.id, tipId)
         .then((e) => setCount(count + 1))
         .catch((e) => console.log(e, "add vote then catch"));
     } else {
+      dispatch(removeDeviceVote({ voteId: data.id, tipId: tipId }));
       removeVoteFromDb(user, data.id, tipId)
         .then((e) => setCount(count - 1))
         .catch((e) => console.log(e, "remove vote then catch"));

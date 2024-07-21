@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { duxRemoveTip } from "../../../store/features/tips/tipsSlice";
@@ -7,6 +7,8 @@ import { supabase } from "../../../utils/supabase";
 import Divider from "../../Divider";
 import ModalCreateVote from "./ModalCreateVote";
 import VoteItem from "./VoteItem";
+import * as Application from "expo-application";
+import { initDeviceVotesDb } from "../../../store/features/tips/deviceVotesSlice";
 
 const removeInDb = async (id) => {
   const { data, error } = await supabase.rpc("tipDel", {
@@ -17,17 +19,39 @@ const removeInDb = async (id) => {
     return;
   }
 };
+const getActualCheckedVote = async (id) => {
+  const { data, error } = await supabase
+    .from("uservotes")
+    .select("*")
+    .eq("deviceid", Application.getAndroidId());
+  if (error) {
+    console.error("Error fetching removeInDb:", error.message);
+    return;
+  } else {
+    return data;
+  }
+};
 
 const VotesContainer = ({ data, tipId }) => {
   const { finaltips } = data;
   const user = useSelector((state) => state.user.data);
   const dispatch = useDispatch();
   const [modalVoteVisible, setModalVoteVisible] = useState(false);
+  const [actualDeviceVotes, setActualDeviceVotes] = useState(null);
 
   const handleRemoveNewTip = () => {
     dispatch(duxRemoveTip(tipId));
     removeInDb(tipId);
   };
+
+  useEffect(() => {
+    getActualCheckedVote(tipId)
+      .then((e) => {
+        setActualDeviceVotes(e);
+        dispatch(initDeviceVotesDb(e));
+      })
+      .catch((e) => console.log(e, "err then catche get actual checked vote"));
+  }, []);
 
   return (
     <>
@@ -51,9 +75,23 @@ const VotesContainer = ({ data, tipId }) => {
         <Divider fullWidth gap={2} />
         <View>
           {!!finaltips.length &&
-            finaltips.map((vote, index) => (
-              <VoteItem key={index} data={vote} user={user} tipId={tipId} />
-            ))}
+            !!actualDeviceVotes &&
+            finaltips.map((vote, index) => {
+              console.log(vote, "VOTE");
+              return (
+                <VoteItem
+                  key={index}
+                  data={vote}
+                  user={user}
+                  tipId={tipId}
+                  allVotes={finaltips}
+                  deviceVotes={actualDeviceVotes}
+                  isChecked={actualDeviceVotes.some(
+                    (e) => e.voteid === vote.id
+                  )}
+                />
+              );
+            })}
         </View>
 
         <View className="flex flex-row gap-2">
