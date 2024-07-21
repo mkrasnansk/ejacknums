@@ -72,7 +72,8 @@
     "reanimated": "^0.0.1-alpha",
     "redux-persist": "^6.0.0",
     "tailwind-merge": "^2.3.0",
-    "xmldom": "^0.6.0"
+    "xmldom": "^0.6.0",
+    "expo-dev-client": "~4.0.20"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
