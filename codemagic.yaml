@@ -1,12 +1,16 @@
 workflows:
-  react-native-android:
+  ejacknums:
     name: ejacknums
     max_build_duration: 120
     instance_type: mac_mini_m1
     environment:
-      android_signing:
-        - keystore_reference  # Assuming keystore reference is configured in Codemagic Secrets
+      groups:
+        - fa
+        - supa
       vars:
         PACKAGE_NAME: "com.mkrasnansk.ejacknums"
+      node: 20.11.1
+      npm: 10.8.1
+      java: 22.0.2
     artifacts:
       - android/app/build/outputs/**/*.aab
