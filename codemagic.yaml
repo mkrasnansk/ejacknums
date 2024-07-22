@@ -1,5 +1,5 @@
 workflows:
-  android-workflow:
+  react-native-android:
     name: ejacknums
     max_build_duration: 120
     instance_type: mac_mini_m1
