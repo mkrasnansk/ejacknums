@@ -8,17 +8,5 @@ workflows:
         - keystore_reference  # Assuming keystore reference is configured in Codemagic Secrets
       vars:
         PACKAGE_NAME: "com.mkrasnansk.ejacknums"
-    scripts:
-      - name: Install npm dependencies (if cache miss)
-        script: |
-          npm install
-      - name: Set Android SDK location
-        script: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
-      - name: Build Android release
-        script: |
-          cd android
-          ./gradlew bundleRelease
-
     artifacts:
       - android/app/build/outputs/**/*.aab
