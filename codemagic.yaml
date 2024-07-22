@@ -5,7 +5,7 @@ workflows:
     instance_type: mac_mini_m1
     environment:
       android_signing:
-        - C:\Users\misok\.keystore
+        - keystore_reference
       vars:
         PACKAGE_NAME: "com.mkrasnansk.ejacknums"
 scripts:
