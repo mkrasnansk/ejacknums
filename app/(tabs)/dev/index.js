@@ -1,8 +1,8 @@
 import { View } from "react-native";
 import { useSelector } from "react-redux";
-import { Header } from "../../../src/components/tabs/header";
-import CreateUser from "../../../src/components/Tips/create/CreateUser";
-import DxTips from "../../../src/components/Tips/DxTips";
+import { Header } from "../../../components/tabs/header";
+import CreateUser from "../../../components/Tips/create/CreateUser";
+import DxTips from "../../../components/Tips/DxTips";
 
 const DevTab = () => {
   const user = useSelector((state) => state.user.data);

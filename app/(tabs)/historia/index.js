@@ -1,5 +1,5 @@
-import { HistoriaList } from "../../../src/components/historia/historiaList";
-import { Header } from "../../../src/components/tabs/header";
+import { HistoriaList } from "../../../components/historia/historiaList";
+import { Header } from "../../../components/tabs/header";
 const HistoriaTab = () => {
 	return (
 		<>
