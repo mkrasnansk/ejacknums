@@ -27,7 +27,6 @@ const fetchUser = async () => {
   } else {
     const actualDid = Application.getAndroidId();
 
-    console.log(actualDid, " | ", data);
     return data;
   }
 };

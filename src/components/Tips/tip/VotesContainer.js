@@ -77,7 +77,6 @@ const VotesContainer = ({ data, tipId }) => {
           {!!finaltips.length &&
             !!actualDeviceVotes &&
             finaltips.map((vote, index) => {
-              console.log(vote, "VOTE");
               return (
                 <VoteItem
                   key={index}

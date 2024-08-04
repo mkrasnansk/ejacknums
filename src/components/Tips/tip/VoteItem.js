@@ -55,7 +55,7 @@ const VoteItem = ({ data, user, tipId, isChecked, deviceVotes, allVotes }) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    getVoteCount(data.id, tipId).then((e) => console.log(setCount(e.length)));
+    getVoteCount(data.id, tipId).then((e) => setCount(e.length));
   }, []);
 
   const handleChangeVote = () => {
