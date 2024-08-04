@@ -27,7 +27,8 @@
         "REACT_APP_FA_TOKEN": "C8FEDC8B-097B-4FB9-AF97-A4A28466DD4C",
         "EXPO_PUBLIC_SUPABASE_URL": "https://qemneosurbqmihyxctdg.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFlbW5lb3N1cmJxbWloeXhjdGRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjA2MzY3OTMsImV4cCI6MjAzNjIxMjc5M30.PaMWBY1RWMvL4-t06bZTMq8KYjx2ipK2JaX04klXLFI"
-      }
+      },
+      "channel": "production"
     }
   },
   "submit": {
